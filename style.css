@@ -1,0 +1,251 @@
+/* === Global Style === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f4f6f9;
+  color: #333;
+  padding: 20px;
+}
+
+/* === Header === */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #1e3a8a;
+}
+
+/* === Form Tambah Buku === */
+section {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+  margin-bottom: 15px;
+  color: #1e3a8a;
+  font-size: 1.3rem;
+}
+
+/* === Input & Button === */
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+input[type="checkbox"] {
+  margin-right: 6px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* === Tombol Khusus === */
+button[data-testid="bookItemIsCompleteButton"] {
+  background-color: #22c55e;
+  color: white;
+}
+
+button[data-testid="bookItemDeleteButton"] {
+  background-color: #ef4444;
+  color: white;
+}
+
+button[data-testid="bookItemEditButton"] {
+  background-color: #f59e0b;
+  color: white;
+}
+
+/* Hover effect */
+button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* === Buku Card === */
+[data-testid="bookItem"] {
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border-left: 5px solid #1e3a8a;
+}
+
+[data-testid="bookItem"] h3 {
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+[data-testid="bookItem"] p {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+[data-testid="bookItem"] div {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* === Responsif === */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  section {
+    padding: 15px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* === Animasi Buku Muncul === */
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Terapkan animasi ke elemen buku */
+[data-testid="bookItem"] {
+  animation: fadeSlideIn 0.5s ease;
+}
+
+/* Batasi lebar kontainer utama biar nggak full layar */
+body {
+  display: flex;
+  justify-content: center;
+}
+
+main, 
+.input_section, 
+.search_section, 
+.book_shelf {
+  width: 100%;        /* kamu bisa ubah misalnya 70% kalau mau lebih kecil */
+  max-width: 900px;  /* biar tetap proporsional di layar besar */
+  margin: 0 auto;    /* supaya posisinya di tengah */
+}
+
+
+/* ===== STRUKTUR UTAMA ===== */
+body {
+  display: flex;
+  flex-direction: column; /* susun elemen ke bawah */
+  align-items: center;
+  margin: 0;
+  background-color: #f5f7fa;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== BATAS LEBAR KONTEN ===== */
+section {
+  width: 80%;
+  max-width: 900px;
+  margin: 10px auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* ===== RESPONSIF UNTUK HP ===== */
+@media screen and (max-width: 768px) {
+  section {
+    width: 95%; /* biar lebih lebar di layar kecil */
+    padding: 15px;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+/* Beri jarak antar section agar tidak terlalu rapat */
+.input_section,
+.search_section,
+.book_shelf {
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+
+header {
+  width: 100%;
+  background-color: #1e3a8a; /* biru tua */
+  color: white;
+  text-align: center;
+  padding: 25px 0;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Judul utama */
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: white;
+}
+
+/* Tombol Bookmark */
+.bookmark-btn {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  background-color: white;
+  color: #1e3a8a;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Efek hover */
+.bookmark-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  transform: translateY(-50%) scale(1.05);
+}
+
+
+
+
+
+
+
